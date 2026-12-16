@@ -92,3 +92,10 @@ def start_maintenance(id):
     record = get_maintenance(id)
     record.start()
     return record
+
+
+
+def complete_maintenance(id, result):
+    record = get_maintenance(id)
+    record.complete(result)
+    return record

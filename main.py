@@ -108,7 +108,17 @@ def main():
                     id = read_id('Введіть ID обслуговування: ')
                     record = services.start_maintenance(id)
                     print('Обслуговування розпочато:', record)
-            elif choice in ('9', '10', '11', '12'):
+            elif choice == '9':
+                records = services.get_maintenances()
+                show_objects(records, 'Записів про обслуговування немає.')
+                if records:
+                    id = read_id('Введіть ID обслуговування: ')
+                    result = input('Введіть результат робіт: ')
+                    record = services.complete_maintenance(id, result)
+                    print('Обслуговування завершено:', record)
+            elif choice == '10':
+                show_objects(services.get_maintenances(), 'Записів про обслуговування немає.')
+            elif choice in ('11', '12'):
                 print('Функція буде реалізована пізніше')
             else:
                 print('Помилка! Неправильний пункт меню.')
