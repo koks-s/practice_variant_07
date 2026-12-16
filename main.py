@@ -125,7 +125,8 @@ def main():
                 show_objects(services.get_maintenances(), 'Записів про обслуговування немає.')
             elif choice == '11':
                 query = input('Введіть адресу або номер ліфта: ')
-                show_objects(services.search_elevators(query), 'Збігів не знайдено.')
+                mode = input('Режим (1 — всі поля, 2 — адреса, 3 — номер): ').strip()
+                show_objects(services.search_elevators(query, mode), 'Збігів не знайдено.')
             elif choice == '12':
                 status = input('Статус (Доступний / Заплановано / На обслуговуванні): ')
                 show_objects(services.filter_elevators(status), 'Збігів не знайдено.')

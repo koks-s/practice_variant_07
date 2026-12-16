@@ -13,6 +13,8 @@ def main():
     services.start_maintenance(record.id)
     for query in ('ШЕВЧЕНКА', '6', 'невідома адреса'):
         print(f'Пошук {query}: {[e.id for e in services.search_elevators(query)]}')
+    print(f'Стратегія адреси: {[e.id for e in services.search_elevators("ШЕВЧЕНКА", "2")]}')
+    print(f'Стратегія номера: {[e.id for e in services.search_elevators("6", "3")]}')
     for status in ('Доступний', 'Заплановано', 'На обслуговуванні'):
         print(f'Фільтр {status}: {[e.id for e in services.filter_elevators(status)]}')
 

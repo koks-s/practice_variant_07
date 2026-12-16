@@ -1,5 +1,6 @@
 from datetime import date
 from models import Elevator, Technician, Maintenance
+from patterns import CombinedSearch, AddressSearch, NumberSearch
 
 
 elevators = []
@@ -102,11 +103,15 @@ def complete_maintenance(id, result):
 
 
 
-def search_elevators(query):
+def search_elevators(query, mode='1'):
     query = query.strip().casefold()
     if not query:
         raise ValueError('Пошуковий запит не може бути порожнім.')
-    return [e for e in elevators if query in e.address.casefold() or query == str(e.id)]
+    strategies = {'1': CombinedSearch(), '2': AddressSearch(), '3': NumberSearch()}
+    if mode not in strategies:
+        raise ValueError('Некоректний режим пошуку.')
+    strategy = strategies[mode]
+    return [e for e in elevators if strategy.matches(e, query)]
 
 
 def filter_elevators(status):
