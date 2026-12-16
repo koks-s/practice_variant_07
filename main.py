@@ -1,3 +1,4 @@
+from datetime import datetime
 import services
 
 
@@ -39,6 +40,14 @@ def read_id(prompt):
     if id <= 0:
         raise ValueError('ID має бути додатним цілим числом.')
     return id
+
+
+def read_date():
+    value = input('Введіть дату обслуговування (ДД.ММ.РРРР): ').strip()
+    try:
+        return datetime.strptime(value, '%d.%m.%Y').date()
+    except ValueError:
+        raise ValueError('Некоректна дата. Використовуйте формат ДД.ММ.РРРР.') from None
 
 
 def main():
@@ -84,7 +93,22 @@ def main():
                 print(services.get_elevator(read_id('Введіть ID ліфта: ')))
             elif choice == '14':
                 print(services.get_technician(read_id('Введіть ID майстра: ')))
-            elif choice in ('7', '8', '9', '10', '11', '12'):
+            elif choice == '7':
+                show_objects(services.get_elevators(), 'Список ліфтів порожній.')
+                elevator_id = read_id('Введіть ID ліфта: ')
+                show_objects(services.get_technicians(), 'Список майстрів порожній.')
+                technician_id = read_id('Введіть ID майстра: ')
+                planned_date = read_date()
+                record = services.schedule_maintenance(elevator_id, technician_id, planned_date)
+                print('Обслуговування успішно заплановано:', record)
+            elif choice == '8':
+                records = services.get_maintenances()
+                show_objects(records, 'Записів про обслуговування немає.')
+                if records:
+                    id = read_id('Введіть ID обслуговування: ')
+                    record = services.start_maintenance(id)
+                    print('Обслуговування розпочато:', record)
+            elif choice in ('9', '10', '11', '12'):
                 print('Функція буде реалізована пізніше')
             else:
                 print('Помилка! Неправильний пункт меню.')

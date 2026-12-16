@@ -1,3 +1,4 @@
+from datetime import date
 from models import Elevator, Technician, Maintenance
 
 
@@ -5,6 +6,7 @@ elevators = []
 technicians = []
 maintenances = []
 next_technician_id = 1
+next_maintenance_id = 1
 
 
 def get_elevator(id):
@@ -56,3 +58,37 @@ def delete_elevator(id):
     if any(record.elevator.id == id for record in maintenances):
         raise ValueError('Не можна видалити ліфт із записами про обслуговування.')
     elevators.remove(elevator)
+
+
+
+def get_maintenance(id):
+    for record in maintenances:
+        if record.id == id:
+            return record
+    raise ValueError('Обслуговування з таким ID не знайдено.')
+
+
+def get_maintenances():
+    return list(maintenances)
+
+
+def schedule_maintenance(elevator_id, technician_id, planned_date):
+    global next_maintenance_id
+    elevator = get_elevator(elevator_id)
+    technician = get_technician(technician_id)
+    if not isinstance(planned_date, date):
+        raise ValueError('Некоректна дата обслуговування.')
+    if any(record.elevator.id == elevator_id and record.status != 'Завершено'
+           for record in maintenances):
+        raise ValueError('Ліфт уже має незавершене обслуговування.')
+    record = Maintenance(next_maintenance_id, elevator, technician, planned_date)
+    elevator.set_status('Заплановано')
+    maintenances.append(record)
+    next_maintenance_id += 1
+    return record
+
+
+def start_maintenance(id):
+    record = get_maintenance(id)
+    record.start()
+    return record
