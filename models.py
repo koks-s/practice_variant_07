@@ -49,15 +49,18 @@ class Maintenance:
         self.status = 'Заплановано'
         self.result = ''
 
+    def check_transition(self, new_status):
+        allowed = {'Заплановано': 'В процесі', 'В процесі': 'Завершено'}
+        if allowed.get(self.status) != new_status:
+            raise ValueError(f'Недопустимий перехід: {self.status} → {new_status}.')
+
     def start(self):
-        if self.status != 'Заплановано':
-            raise ValueError('Розпочати можна лише заплановані роботи.')
+        self.check_transition('В процесі')
         self.status = 'В процесі'
         self.elevator.set_status('На обслуговуванні')
 
     def complete(self, result: str):
-        if self.status != 'В процесі':
-            raise ValueError('Спочатку потрібно розпочати роботи.')
+        self.check_transition('Завершено')
         if not result.strip():
             raise ValueError('Опис робіт не може бути порожнім.')
         self.result = result.strip()
