@@ -53,6 +53,14 @@ def read_date():
         raise ValueError('Некоректна дата. Використовуйте формат ДД.ММ.РРРР.') from None
 
 
+def select_maintenance():
+    records = services.get_maintenances()
+    show_objects(records, 'Записів про обслуговування немає.')
+    if not records:
+        return None
+    return read_id('Введіть ID обслуговування: ')
+
+
 def main():
     print('Програму успішно запущено!')
     while True:
@@ -107,17 +115,13 @@ def main():
                 record = services.schedule_maintenance(elevator_id, technician_id, planned_date)
                 print('Обслуговування успішно заплановано:', record)
             elif choice == '8':
-                records = services.get_maintenances()
-                show_objects(records, 'Записів про обслуговування немає.')
-                if records:
-                    id = read_id('Введіть ID обслуговування: ')
+                id = select_maintenance()
+                if id is not None:
                     record = services.start_maintenance(id)
                     print('Обслуговування розпочато:', record)
             elif choice == '9':
-                records = services.get_maintenances()
-                show_objects(records, 'Записів про обслуговування немає.')
-                if records:
-                    id = read_id('Введіть ID обслуговування: ')
+                id = select_maintenance()
+                if id is not None:
                     result = input('Введіть результат робіт: ')
                     record = services.complete_maintenance(id, result)
                     print('Обслуговування завершено:', record)

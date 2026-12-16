@@ -10,18 +10,19 @@ next_technician_id = 1
 next_maintenance_id = 1
 
 
+def find_by_id(objects, object_id, error_message):
+    for obj in objects:
+        if obj.id == object_id:
+            return obj
+    raise ValueError(error_message)
+
+
 def get_elevator(id):
-    for elevator in elevators:
-        if elevator.id == id:
-            return elevator
-    raise ValueError('Ліфт з таким ID не знайдено.')
+    return find_by_id(elevators, id, 'Ліфт з таким ID не знайдено.')
 
 
 def get_technician(id):
-    for technician in technicians:
-        if technician.id == id:
-            return technician
-    raise ValueError('Майстра з таким ID не знайдено.')
+    return find_by_id(technicians, id, 'Майстра з таким ID не знайдено.')
 
 
 def add_elevator(id, address, model):
@@ -63,10 +64,7 @@ def delete_elevator(id):
 
 
 def get_maintenance(id):
-    for record in maintenances:
-        if record.id == id:
-            return record
-    raise ValueError('Обслуговування з таким ID не знайдено.')
+    return find_by_id(maintenances, id, 'Обслуговування з таким ID не знайдено.')
 
 
 def get_maintenances():
