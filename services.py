@@ -1,37 +1,45 @@
-from datetime import date
 from models import Elevator, Technician, Maintenance
 
 
 elevators = []
 technicians = []
 maintenances = []
+next_technician_id = 1
 
 
-def demo():
-    elevator = Elevator(1, 'вул. Шевченка, 10', 'Otis')
-    technician = Technician(1, 'Іван Петренко')
-    maintenance = Maintenance(1, elevator, technician, date.today())
+def get_elevator(id):
+    for elevator in elevators:
+        if elevator.id == id:
+            return elevator
+    raise ValueError('Ліфт з таким ID не знайдено.')
 
+
+def get_technician(id):
+    for technician in technicians:
+        if technician.id == id:
+            return technician
+    raise ValueError('Майстра з таким ID не знайдено.')
+
+
+def add_elevator(id, address, model):
+    if any(elevator.id == id for elevator in elevators):
+        raise ValueError('Ліфт з таким номером уже існує.')
+    elevator = Elevator(id, address, model)
     elevators.append(elevator)
+    return elevator
+
+
+def add_technician(name):
+    global next_technician_id
+    technician = Technician(next_technician_id, name)
     technicians.append(technician)
-    maintenances.append(maintenance)
-    elevator.set_status('Заплановано')
-
-    print('Створені об’єкти:')
-    print(elevator)
-    print(technician)
-    print(maintenance)
-
-    maintenance.start()
-    print('\nПісля початку робіт:')
-    print(maintenance)
-    print(elevator)
-
-    maintenance.complete('Виконано планове обслуговування.')
-    print('\nПісля завершення робіт:')
-    print(maintenance)
-    print(elevator)
+    next_technician_id += 1
+    return technician
 
 
-if __name__ == '__main__':
-    demo()
+def get_elevators():
+    return list(elevators)
+
+
+def get_technicians():
+    return list(technicians)
