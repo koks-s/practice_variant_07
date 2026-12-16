@@ -99,3 +99,19 @@ def complete_maintenance(id, result):
     record = get_maintenance(id)
     record.complete(result)
     return record
+
+
+
+def search_elevators(query):
+    query = query.strip().casefold()
+    if not query:
+        raise ValueError('Пошуковий запит не може бути порожнім.')
+    return [e for e in elevators if query in e.address.casefold() or query == str(e.id)]
+
+
+def filter_elevators(status):
+    statuses = ('Доступний', 'Заплановано', 'На обслуговуванні')
+    for value in statuses:
+        if status.strip().casefold() == value.casefold():
+            return [e for e in elevators if e.status == value]
+    raise ValueError('Некоректний статус ліфта.')

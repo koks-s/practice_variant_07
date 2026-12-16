@@ -123,8 +123,12 @@ def main():
                     print('Обслуговування завершено:', record)
             elif choice == '10':
                 show_objects(services.get_maintenances(), 'Записів про обслуговування немає.')
-            elif choice in ('11', '12'):
-                print('Функція буде реалізована пізніше')
+            elif choice == '11':
+                query = input('Введіть адресу або номер ліфта: ')
+                show_objects(services.search_elevators(query), 'Збігів не знайдено.')
+            elif choice == '12':
+                status = input('Статус (Доступний / Заплановано / На обслуговуванні): ')
+                show_objects(services.filter_elevators(status), 'Збігів не знайдено.')
             else:
                 print('Помилка! Неправильний пункт меню.')
         except ValueError as error:
