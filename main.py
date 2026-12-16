@@ -58,6 +58,22 @@ def main():
                 print('Ліфт успішно додано:', elevator)
             elif choice == '2':
                 show_objects(services.get_elevators(), 'Список ліфтів порожній.')
+            elif choice == '3':
+                id = read_id('Введіть ID ліфта: ')
+                print('Поточні дані:', services.get_elevator(id))
+                address = input('Введіть нову адресу: ')
+                model = input('Введіть нову модель: ')
+                elevator = services.update_elevator(id, address, model)
+                print('Ліфт успішно оновлено:', elevator)
+            elif choice == '4':
+                id = read_id('Введіть ID ліфта: ')
+                print(services.get_elevator(id))
+                confirm = input('Підтвердити видалення? (так/ні): ').strip().lower()
+                if confirm == 'так':
+                    services.delete_elevator(id)
+                    print('Ліфт успішно видалено.')
+                else:
+                    print('Видалення скасовано.')
             elif choice == '5':
                 name = input("Введіть ім'я та прізвище майстра: ")
                 technician = services.add_technician(name)
@@ -68,7 +84,7 @@ def main():
                 print(services.get_elevator(read_id('Введіть ID ліфта: ')))
             elif choice == '14':
                 print(services.get_technician(read_id('Введіть ID майстра: ')))
-            elif choice in ('3', '4', '7', '8', '9', '10', '11', '12'):
+            elif choice in ('7', '8', '9', '10', '11', '12'):
                 print('Функція буде реалізована пізніше')
             else:
                 print('Помилка! Неправильний пункт меню.')

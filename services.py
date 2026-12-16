@@ -43,3 +43,16 @@ def get_elevators():
 
 def get_technicians():
     return list(technicians)
+
+
+def update_elevator(id, address, model):
+    elevator = get_elevator(id)
+    elevator.update(address, model)
+    return elevator
+
+
+def delete_elevator(id):
+    elevator = get_elevator(id)
+    if any(record.elevator.id == id for record in maintenances):
+        raise ValueError('Не можна видалити ліфт із записами про обслуговування.')
+    elevators.remove(elevator)
