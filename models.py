@@ -10,7 +10,7 @@ class Elevator:
         self.status = 'Доступний'
 
     def update(self, address: str, model: str):
-        if not address.strip() or not model.strip():
+        if not isinstance(address, str) or not isinstance(model, str) or not address.strip() or not model.strip():
             raise ValueError('Адреса та модель не можуть бути порожніми.')
         self.address = address.strip()
         self.model = model.strip()
@@ -26,7 +26,7 @@ class Elevator:
 
 class Technician:
     def __init__(self, id: int, name: str):
-        if type(id) is not int or id <= 0 or not name.strip():
+        if type(id) is not int or id <= 0 or not isinstance(name, str) or not name.strip():
             raise ValueError('Некоректні дані майстра.')
         self.id = id
         self.name = name.strip()
@@ -61,7 +61,7 @@ class Maintenance:
 
     def complete(self, result: str):
         self.check_transition('Завершено')
-        if not result.strip():
+        if not isinstance(result, str) or not result.strip():
             raise ValueError('Опис робіт не може бути порожнім.')
         self.result = result.strip()
         self.status = 'Завершено'

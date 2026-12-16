@@ -45,7 +45,10 @@ def read_id(prompt):
 def read_date():
     value = input('Введіть дату обслуговування (ДД.ММ.РРРР): ').strip()
     try:
-        return datetime.strptime(value, '%d.%m.%Y').date()
+        parsed = datetime.strptime(value, '%d.%m.%Y').date()
+        if value != parsed.strftime('%d.%m.%Y'):
+            raise ValueError
+        return parsed
     except ValueError:
         raise ValueError('Некоректна дата. Використовуйте формат ДД.ММ.РРРР.') from None
 
@@ -54,8 +57,8 @@ def main():
     print('Програму успішно запущено!')
     while True:
         show_menu()
-        choice = input('Виберіть пункт меню: ').strip()
         try:
+            choice = input('Виберіть пункт меню: ').strip()
             if choice == '0':
                 print('Роботу програми завершено.')
                 break
@@ -81,8 +84,10 @@ def main():
                 if confirm == 'так':
                     services.delete_elevator(id)
                     print('Ліфт успішно видалено.')
-                else:
+                elif confirm == 'ні':
                     print('Видалення скасовано.')
+                else:
+                    raise ValueError('Введіть так або ні.')
             elif choice == '5':
                 name = input("Введіть ім'я та прізвище майстра: ")
                 technician = services.add_technician(name)
@@ -124,6 +129,9 @@ def main():
                 print('Помилка! Неправильний пункт меню.')
         except ValueError as error:
             print('Помилка:', error)
+        except (EOFError, KeyboardInterrupt):
+            print('\nРоботу програми завершено.')
+            break
 
 
 if __name__ == '__main__':
